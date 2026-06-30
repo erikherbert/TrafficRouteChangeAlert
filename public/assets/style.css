@@ -1,0 +1,261 @@
+:root {
+    --page-bg: #f3f6fb;
+    --panel-bg: #ffffff;
+    --text: #172033;
+    --muted: #526178;
+    --border: #c7d2e2;
+    --button-bg: #064db8;
+    --button-bg-hover: #043e96;
+    --button-text: #ffffff;
+    --ok-bg: #dff5e8;
+    --ok-text: #0a4b2a;
+    --ok-border: #87cfa5;
+    --changed-bg: #fff0cf;
+    --changed-text: #714300;
+    --changed-border: #dfb45d;
+    --error-bg: #fde2e2;
+    --error-text: #8d1717;
+    --error-border: #e79a9a;
+    --neutral-bg: #e8eef7;
+    --neutral-text: #35445a;
+    --neutral-border: #bcc8da;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--page-bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+a {
+    color: var(--button-bg);
+}
+
+code {
+    background: #eef2f8;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.1rem 0.3rem;
+}
+
+.page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 32px 16px 48px;
+}
+
+.page-header {
+    margin-bottom: 24px;
+}
+
+.eyebrow,
+.label {
+    margin: 0 0 6px;
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+    overflow-wrap: anywhere;
+}
+
+h1 {
+    margin: 0;
+    font-size: 2.25rem;
+    line-height: 1.1;
+}
+
+h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 1.2;
+}
+
+.intro {
+    max-width: 680px;
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: 1.125rem;
+}
+
+.summary-card,
+.metric-card,
+.notice {
+    background: var(--panel-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 14px 34px rgba(23, 32, 51, 0.08);
+}
+
+.summary-card {
+    margin-bottom: 16px;
+    padding: 24px;
+}
+
+.summary-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    background: var(--button-bg);
+    color: var(--button-text);
+    font-weight: 700;
+    padding: 0.75rem 1rem;
+    text-decoration: none;
+}
+
+.button:hover,
+.button:focus {
+    background: var(--button-bg-hover);
+    color: var(--button-text);
+}
+
+.button:focus-visible {
+    outline: 3px solid #ffbf47;
+    outline-offset: 3px;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    padding: 0.35rem 0.75rem;
+    white-space: nowrap;
+}
+
+.status-ok {
+    background: var(--ok-bg);
+    border-color: var(--ok-border);
+    color: var(--ok-text);
+}
+
+.status-changed {
+    background: var(--changed-bg);
+    border-color: var(--changed-border);
+    color: var(--changed-text);
+}
+
+.status-error {
+    background: var(--error-bg);
+    border-color: var(--error-border);
+    color: var(--error-text);
+}
+
+.status-neutral {
+    background: var(--neutral-bg);
+    border-color: var(--neutral-border);
+    color: var(--neutral-text);
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.metric-card {
+    padding: 20px;
+}
+
+.metric-value {
+    margin: 0;
+    font-size: 1.375rem;
+    font-weight: 700;
+}
+
+.notice {
+    margin-top: 16px;
+    padding: 20px;
+}
+
+.notice h2 {
+    margin-bottom: 10px;
+}
+
+.notice p {
+    margin: 0 0 10px;
+}
+
+.notice p:last-child {
+    margin-bottom: 0;
+}
+
+.notice-error {
+    border-color: var(--error-border);
+    background: #fff8f8;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.reason-list {
+    margin: 0;
+    padding-left: 1.2rem;
+}
+
+.reason-list li + li {
+    margin-top: 0.35rem;
+}
+
+@media (max-width: 860px) {
+    .detail-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 620px) {
+    .page {
+        padding-top: 24px;
+    }
+
+    h1 {
+        font-size: 1.875rem;
+    }
+
+    .summary-card,
+    .metric-card,
+    .notice {
+        padding: 18px;
+    }
+
+    .summary-top {
+        display: block;
+    }
+
+    .status-badge {
+        margin-top: 14px;
+    }
+
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .button {
+        width: 100%;
+    }
+}
